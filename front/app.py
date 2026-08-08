@@ -1,10 +1,10 @@
 import numpy as np
 from flask import Flask, request, render_template
-import pickle
+import joblib
 
 # Create flask app
 flask_app = Flask(__name__)
-model = pickle.load(open("model.pkl", "rb"))
+model = joblib.load("model.pkl")
 
 @flask_app.route("/")
 def Home():

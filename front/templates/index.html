@@ -1,75 +1,253 @@
 <!DOCTYPE html>
-<html >
-<!--From https://codepen.io/frytyler/pen/EGdtg-->
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>ML API</title>
-    <link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Arimo' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Hind:300' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <!--    <link rel="stylesheet" href="styles.css">-->
-<!--    <style>-->
-<!--        body{-->
-<!--              margin-top:100px;-->
-<!--              margin-bottom:100px;-->
-<!--              margin-left:500px;-->
-<!--              margin-right:150px;-->
-<!--        }-->
-<!--        h1{-->
-<!--              magin-left:100px;-->
-<!--        }-->
-<!--        input{-->
-<!--              width:70%;-->
-<!--              padding:12px 20px;-->
-<!--              margin:8px 0;-->
-<!--              box-sizing:border-box;-->
-<!--              border-bottom:4px solid black;-->
-<!--        }-->
-<!--        button{-->
-<!--               background-color: #4CAF50; /* Green */-->
-<!--               margin : auto;-->
-<!--               color: white;-->
-<!--               padding: 15px 100px;-->
-<!--               text-align: center;-->
-<!--               text-decoration: none;-->
-<!--               display: inline-block;-->
-<!--               font-size: 16px;-->
-<!--               margin-left:170px-->
-<!--        }-->
-<!--        #predi{-->
-<!--               margin-left:60px;-->
-<!--               color:white;-->
-<!--        }-->
-<!--    </style>-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crop Prediction</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Arimo" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
- <div class="login">
-	<h1>Crop Prediction Model</h1>
-    <!-- N	P	K	temperature	humidity	ph	rainfall	label -->
-     <!-- Main Input For Receiving Query to our ML -->
-    <form action="{{ url_for('predict')}}"method="post">
-    	<input type="text" name="Nitrogen" placeholder="Nitrogen" required="required" />
-        <input type="text" name="Phosphorus" placeholder="Phosphorus" required="required" />
-		<input type="text" name="Potassium" placeholder="Potassium" required="required" />
-        <input type="text" name="temperature" placeholder="temperature" required="required" />
-        <input type="text" name="humidity" placeholder="humidity" required="required" />
-		<input type="text" name="pH" placeholder="pH" required="required" />
-        <input type="text" name="rainfall" placeholder="rainfall" required="required" />
 
-        <button type="submit" class="btn btn-primary btn-block btn-large">Predict</button>
-    </form>
+<div class="page">
 
-   <br>
-   <br>
-     <h1 id="predi">
-   {{ prediction_text }}
-     </h1>
+    <div class="main-container {% if prediction_text or error_message %}has-result{% endif %}">
 
- </div>
+        <!-- INPUT SECTION -->
+        <div class="prediction-card">
 
+            <div class="header">
+                <h1>🌱 Crop Prediction</h1>
+
+                <p>
+                    Find the most suitable crop using
+                    soil and environmental conditions
+                </p>
+            </div>
+
+            <form action="{{ url_for('predict') }}" method="post">
+
+                <div class="input-grid">
+
+                    <div class="input-group">
+                        <label for="Nitrogen">Nitrogen</label>
+
+                        <input
+                            type="number"
+                            id="Nitrogen"
+                            name="Nitrogen"
+                            placeholder="0 - 140"
+                            value="{{ form_data.Nitrogen if form_data else '' }}"
+                            min="0"
+                            max="140"
+                            step="any"
+                            required
+                        >
+
+                        <small>Allowed range: 0 - 140</small>
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="Phosphorus">Phosphorus</label>
+
+                        <input
+                            type="number"
+                            id="Phosphorus"
+                            name="Phosphorus"
+                            placeholder="5 - 145"
+                            value="{{ form_data.Phosphorus if form_data else '' }}"
+                            min="5"
+                            max="145"
+                            step="any"
+                            required
+                        >
+
+                        <small>Allowed range: 5 - 145</small>
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="Potassium">Potassium</label>
+
+                        <input
+                            type="number"
+                            id="Potassium"
+                            name="Potassium"
+                            placeholder="5 - 205"
+                            value="{{ form_data.Potassium if form_data else '' }}"
+                            min="5"
+                            max="205"
+                            step="any"
+                            required
+                        >
+
+                        <small>Allowed range: 5 - 205</small>
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="temperature">Temperature</label>
+
+                        <input
+                            type="number"
+                            id="temperature"
+                            name="temperature"
+                            placeholder="0 - 50 °C"
+                            value="{{ form_data.temperature if form_data else '' }}"
+                            min="0"
+                            max="50"
+                            step="any"
+                            required
+                        >
+
+                        <small>Allowed range: 0 - 50 °C</small>
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="humidity">Humidity</label>
+
+                        <input
+                            type="number"
+                            id="humidity"
+                            name="humidity"
+                            placeholder="0 - 100 %"
+                            value="{{ form_data.humidity if form_data else '' }}"
+                            min="0"
+                            max="100"
+                            step="any"
+                            required
+                        >
+
+                        <small>Allowed range: 0 - 100 %</small>
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="ph">Soil pH</label>
+
+                        <input
+                            type="number"
+                            id="ph"
+                            name="ph"
+                            placeholder="1 - 14"
+                            value="{{ form_data.ph if form_data else '' }}"
+                            min="1"
+                            max="14"
+                            step="any"
+                            required
+                        >
+
+                        <small>Allowed range: 1 - 14</small>
+                    </div>
+
+
+                    <div class="input-group full-width">
+                        <label for="rainfall">Rainfall</label>
+
+                        <input
+                            type="number"
+                            id="rainfall"
+                            name="rainfall"
+                            placeholder="0 - 300 mm"
+                            value="{{ form_data.rainfall if form_data else '' }}"
+                            min="0"
+                            max="300"
+                            step="any"
+                            required
+                        >
+
+                        <small>Allowed range: 0 - 300 mm</small>
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="predict-btn">
+                    🌾 Predict Crop
+                </button>
+
+            </form>
+
+
+            {% if error_message %}
+
+                <div class="error-message">
+
+                    <strong>⚠ Invalid Input</strong>
+
+                    <span>
+                        {{ error_message }}
+                    </span>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- RESULT SECTION -->
+        {% if prediction_text %}
+
+        <div class="result-card">
+
+            <div class="result-title">
+                Recommended Crop
+            </div>
+
+
+            <img
+                src="{{ url_for('static', filename=crop_image) }}"
+                alt="{{ prediction_text }}"
+                class="crop-image"
+            >
+
+
+            <h2>
+                🌱 {{ prediction_text }}
+            </h2>
+
+
+            {% if probability is not none %}
+
+            <div class="probability-box">
+
+                <span>
+                    Prediction Probability
+                </span>
+
+                <strong>
+                    {{ probability }}%
+                </strong>
+
+            </div>
+
+            {% endif %}
+
+
+            <a
+                href="{{ url_for('new_prediction') }}"
+                class="new-prediction-btn"
+            >
+                ↻ Start New Prediction
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
 
 </body>
+
 </html>

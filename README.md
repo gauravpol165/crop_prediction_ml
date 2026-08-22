@@ -1,28 +1,70 @@
-# Crop Prediction ML
+# 🌱 Crop Prediction ML
 
-A machine learning project that predicts the most suitable crop based on soil and environmental conditions.
+A machine learning web application that recommends a suitable crop based on soil and environmental conditions.
 
-## Dataset
+## 🚀 Features
 
-The project uses the Kaggle Crop Recommendation Dataset.
+* Predicts from **N, P, K, temperature, humidity, pH and rainfall**
+* Compares multiple ML models
+* Random Forest selected as the final model
+* Input range validation
+* Prediction probability
+* Crop image with prediction
+* Flask web interface
 
-The model uses the following features:
+## 🤖 Machine Learning
 
-- Nitrogen (N)
-- Phosphorus (P)
-- Potassium (K)
-- Temperature
-- Humidity
-- pH
-- Rainfall
+**Problem:** Multiclass Classification
 
-## Machine Learning Model
+**Dataset:** 2,200 samples, 22 crop classes
 
-The project uses a Random Forest Classifier to predict the recommended crop.
+**Models Compared:**
 
-## Setup
+| Model             |   Accuracy |
+| ----------------- | ---------: |
+| KNN               |     95.68% |
+| Decision Tree     |     98.64% |
+| **Random Forest** | **99.55%** |
 
-Create and activate the virtual environment:
+The final Random Forest was further evaluated using 5-fold cross-validation and hyperparameter tuning.
+
+## 🛠️ Tech Stack
+
+**Python · Pandas · NumPy · Scikit-learn · Matplotlib · Flask · HTML · CSS · Joblib**
+
+## 📁 Project Structure
+
+```text
+crop_prediction/
+├── front/
+│   ├── app.py
+│   ├── model_improved.pkl
+│   ├── Crop_recommendation.csv
+│   ├── templates/
+│   └── static/
+│       └── crops/
+├── notebooks/
+│   └── EDA.ipynb
+└── README.md
+```
+
+## ▶️ Run Locally
 
 ```bash
-python -m venv front/.venv
+git clone https://github.com/gauravpol165/crop_prediction_ml.git
+cd crop_prediction_ml/front
+pip install -r requirements.txt
+python app.py
+```
+
+Open:
+
+```text
+http://127.0.0.1:5000
+```
+
+## 👨‍💻 Author
+
+**Gaurav Pol**
+
+GitHub: https://github.com/gauravpol165

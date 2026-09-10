@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 from flask import Flask, request, render_template, redirect, url_for
 import joblib
@@ -5,8 +6,12 @@ import joblib
 # Create Flask app
 flask_app = Flask(__name__)
 
+# Get the folder where app.py is located
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 # Load improved model
-model = joblib.load("model_improved.pkl")
+model_path = os.path.join(BASE_DIR, "model_improved.pkl")
+model = joblib.load(model_path)
 
 
 @flask_app.route("/")
@@ -74,7 +79,7 @@ def predict():
                     form_data=form_data
                 )
 
-        # Create DataFrame with the SAME feature names
+        # Create DataFrame with the same feature names used during training
         features = pd.DataFrame([{
             "N": nitrogen,
             "P": phosphorus,
@@ -119,4 +124,5 @@ def new_prediction():
 
 
 if __name__ == "__main__":
-    flask_app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    flask_app.run(host="0.0.0.0", port=port, debug=False)
